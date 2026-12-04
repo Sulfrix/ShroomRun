@@ -3,6 +3,7 @@ package com.sulfrix.sulfur.entity;
 import com.sulfrix.sulfur.debug.console.Console;
 import com.sulfrix.sulfur.lib.BoundingBox;
 import com.sulfrix.sulfur.lib.GlobalManagers.Display;
+import processing.core.PApplet;
 import processing.core.PGraphics;
 import processing.core.PVector;
 
@@ -55,12 +56,12 @@ public class Camera extends Entity {
         if (focus != null) {
             PVector focusPos = PVector.add(focus.position, focusOffset);
             if (focusDragX > 1) {
-                position.x -= ((position.x - focusPos.x) / focusDragX)*timescale;
+                position.x = PApplet.lerp(position.x, focusPos.x, 1 - PApplet.exp((float) (-focusDragX*timescale)));
             } else {
                 position.x = focusPos.x;
             }
             if (focusDragY > 1) {
-                position.y -= ((position.y - focusPos.y) / focusDragY)*timescale;
+                position.y = PApplet.lerp(position.y, focusPos.y, 1 - PApplet.exp((float) (-focusDragY*timescale)));
             } else {
                 position.y = focusPos.y;
             }

@@ -2,6 +2,7 @@ package com.sulfrix.shroomrun.entities;
 
 import com.sulfrix.shroomrun.entities.item.Item;
 import com.sulfrix.shroomrun.entities.item.TestItem;
+import com.sulfrix.shroomrun.entities.item.TestPistol;
 import com.sulfrix.shroomrun.entities.item.TestShotgun;
 import com.sulfrix.sulfur.debug.console.Console;
 import com.sulfrix.sulfur.lib.BoundingBox;
@@ -26,7 +27,7 @@ public class RunnerPlayer extends Actor {
         sprite.addSequence("standing", 0, new int[] {1}, false);
         sprite.addSequence("jump", 0.25f, new int[] {0}, false);
         sprite.addSequence("fall", 0.35f, new int[] {0}, false);
-        equip(new TestShotgun(position.copy()));
+        equip(new TestPistol(position.copy()));
     }
 
     @Override
@@ -40,6 +41,7 @@ public class RunnerPlayer extends Actor {
         }
         if (health <= 0) {
             renderingEnabled = false;
+
         }
     }
 

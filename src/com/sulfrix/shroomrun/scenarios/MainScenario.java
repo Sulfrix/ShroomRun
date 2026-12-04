@@ -59,8 +59,8 @@ public class MainScenario extends Scenario {
         player = new RunnerPlayer(new PVector(0, -30));
         world.AddEntity(player, "player");
         camera.focus = player;
-        camera.focusDragX = 1;
-        camera.focusDragY = 1;
+        camera.focusDragX = 1.2;
+        camera.focusDragY = 1.05;
         camera.focusOffset = new PVector(0, -30);
         terrainGen = new TerrainGen();
         world.AddEntity(terrainGen, "nodraw");

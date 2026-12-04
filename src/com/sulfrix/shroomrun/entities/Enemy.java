@@ -61,7 +61,7 @@ public class Enemy extends Actor {
     public void collide(Entity source) {
         super.collide(source);
         if (source instanceof Actor actor) {
-            if (!stunned && !actor.stunned && team != actor.team) {
+            if (/*!stunned && */!actor.stunned && team != actor.team) {
                 var dmgInfo = new DamageInfo(10, team, actor.position.copy().sub(position).normalize().mult(20), this, this, actor);
                 velocity.add(actor.velocity);
                 actor.damage(dmgInfo);

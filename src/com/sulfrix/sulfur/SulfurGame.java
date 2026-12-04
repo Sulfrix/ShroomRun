@@ -47,6 +47,7 @@ public abstract class SulfurGame extends PApplet {
 
     public Console console;
 
+    /// A list of package names that are accessible from the console.
     public ArrayList<String> packages = new ArrayList<>();
 
     public Consumer<SulfurGame> postDraw;
